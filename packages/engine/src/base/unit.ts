@@ -5,19 +5,19 @@ import { getUnitById } from './references';
 
 
 export const hasAbility = (u: Unit, abilityStr: string) => {
-  return u.abilities.map(d => d.name).includes(abilityStr);
+  return u.abilities.some(d => d.name === abilityStr);
 }
 
 export const hasHealing = (u: Unit) => {
-  return u.abilities.map(d => d.name).includes('healing');
+  return u.abilities.some(d => d.name === 'healing');
 }
 
 export const hasRegeneration = (u: Unit) => {
-  return u.abilities.map(d => d.name).includes('regeneration');
+  return u.abilities.some(d => d.name === 'regeneration');
 }
 
 export const isFlying = (u: Unit) => {
-  return u.abilities.map(d => d.name).includes('flying');
+  return u.abilities.some(d => d.name === 'flying');
 }
 
 export const isRanged = (u: Unit) => {

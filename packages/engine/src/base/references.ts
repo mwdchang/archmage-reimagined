@@ -56,7 +56,8 @@ export const loadUnitData = (units: Unit[]) => {
 export const getUnitById = (id: string): Unit => {
   const unit = unitMap.get(id);
   if (!unit) throw new Error(`Cannot find unit ${id}`);
-  return _.cloneDeep(unit);
+  // FIXME: perf - do not clone
+  return structuredClone(unit);
 }
 
 export const getAllUnits = (): Readonly<Unit[]> => {

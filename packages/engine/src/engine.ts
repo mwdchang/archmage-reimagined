@@ -1863,10 +1863,11 @@ class Engine {
       }
     });
 
-    await this.adapter.saveBattleReport(mage.id, battleReport.id, battleReport, reportSummary);
-
-    await this.adapter.updateMage(mage);
-    await this.adapter.updateMage(defenderMage);
+    await Promise.all([
+      this.adapter.saveBattleReport(mage.id, battleReport.id, battleReport, reportSummary),
+      this.adapter.updateMage(mage),
+      this.adapter.updateMage(defenderMage),
+    ]);
 
 
     this.adapter.updateRank({
