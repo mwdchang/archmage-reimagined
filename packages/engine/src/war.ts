@@ -45,6 +45,9 @@ import { applyKingdomBuildingsEffect } from './effects/apply-kingdom-buildings';
 import { attackerItemResult, attackerSpellResult, defenderItemResult, defenderSpellResult } from './battle/battle-spell-item';
 import { ActiveEffect, getActiveEffects, getActiveEffectsForBattle } from './effects';
 
+import { createLogger } from './logger';
+const log = createLogger('War');
+
 ////////////////////////////////////////////////////////////////////////////////
 
 const calcDamageVariance = (attackType: String[]) => {
@@ -80,7 +83,7 @@ const applyUnitEffect = (
   const casterSpellLevel = origin.spellLevel;
   const casterMaxSpellLevel = getMaxSpellLevels()[casterMagic];
 
-  console.log('applyUnitEffect', Object.keys(unitEffect.attributes));
+  log('applyUnitEffect', Object.keys(unitEffect.attributes));
 
   Object.keys(unitEffect.attributes).forEach(attrKey => {
     const attr = unitEffect.attributes[attrKey];
@@ -255,7 +258,7 @@ const applyDamageEffect = (
         value: unitsLoss,
         objId: objId
       });
-      console.log(`dealing unitDamage units=${unitsLoss}`);
+      log(`dealing unitDamage units=${unitsLoss}`);
       return;
     }
 
@@ -282,7 +285,7 @@ const applyDamageEffect = (
       value: unitsLoss,
       objId: objId
     })
-    console.log(`dealing rawDamage=${damage.toFixed(0)} actualDamage=${totalDamage.toFixed(0)} units=${unitsLoss}`);
+    log(`dealing rawDamage=${damage.toFixed(0)} actualDamage=${totalDamage.toFixed(0)} units=${unitsLoss}`);
   });
 
   return logs
@@ -401,7 +404,7 @@ const battleEffect = (
               if (roll > stack.unit.spellResistances[spell.magic]) {
                 return true;
               }
-              console.log(`${stack.unit.name} resisted ${stack.unit.spellResistances[spell.magic]}`);
+              log(`${stack.unit.name} resisted ${stack.unit.spellResistances[spell.magic]}`);
               return false;
             });
           }
@@ -415,7 +418,7 @@ const battleEffect = (
             }
           }
 
-          console.log(`Spell: Applying ${effect.effectType} effect to ${affectedArmy.map(d => d.unit.name)}`);
+          log(`Spell: Applying ${effect.effectType} effect to ${affectedArmy.map(d => d.unit.name)}`);
           affectedArmy.forEach(bstack => {
             if (bstack.appliedEffects.some(d => d.origin === originKey)) {
               return;
@@ -472,8 +475,8 @@ export const successPillage = (attacker: Combatant, defender: Combatant) => {
 
   const attackingArmy = prepareBattleStack(attacker.army, 'attacker');
   const defendingArmy = prepareBattleStack(defender.army, 'defender');
-  battleReport.attacker.army = _.cloneDeep(attackingArmy);
-  battleReport.defender.army = _.cloneDeep(defendingArmy);
+  battleReport.attacker.army = structuredClone(attackingArmy);
+  battleReport.defender.army = structuredClone(defendingArmy);
 
 
   const pillageStack = attacker.army[0];
@@ -751,10 +754,10 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
   const battleOrders = calcBattleOrders(attackingArmy, defendingArmy);
 
   // FIXME: early damage already calculated so size not accurate
-  battleReport.attacker.army = _.cloneDeep(attackingArmy);
-  battleReport.defender.army = _.cloneDeep(defendingArmy);
+  battleReport.attacker.army = structuredClone(attackingArmy);
+  battleReport.defender.army = structuredClone(defendingArmy);
 
-  console.log('=== Engagement ===');
+  log('=== Engagement ===');
   for (let i = 0; i < battleOrders.length; i++) {
     const battleOrder = battleOrders[i];
     const attackType = battleOrder.attackType;
@@ -767,11 +770,11 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
 
     // In a pillage attacker cannot engage
     if (side === 'attacker' && battleType === 'pillage') {
-      console.log('\t', i, `${side}: ${attackingStack.unit.name}(${attackingStack.accuracy}) attacks:${attackType} ${defendingStack.unit.name} ... skipping`);
+      log('\t', i, `${side}: ${attackingStack.unit.name}(${attackingStack.accuracy}) attacks:${attackType} ${defendingStack.unit.name} ... skipping`);
       continue;
     }
 
-    console.log('\t', i, `${side}: ${attackingStack.unit.name}(${attackingStack.accuracy}) attacks:${attackType} ${defendingStack.unit.name}`);
+    log('\t', i, `${side}: ${attackingStack.unit.name}(${attackingStack.accuracy}) attacks:${attackType} ${defendingStack.unit.name}`);
 
     const aUnit = attackingStack.unit;
     const dUnit = defendingStack.unit;
@@ -923,7 +926,7 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
         defenderUnitLoss = defendingStack.size;
       }
 
-      console.log(`\t\t damage=${damage}+${sustainedDamage}, loss=${defenderUnitLoss}`);
+      log(`\t\t damage=${damage}+${sustainedDamage}, loss=${defenderUnitLoss}`);
       const battleLog: EngagementLog = {
         type: 'primary',
         attacker: {
@@ -951,7 +954,7 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
         const stealPower = aUnit.abilities.find(d => d.name === 'stealLife').extra || 5;
         const stealLifePoints = (stealPower as number) / 100 * (totalDamage - sustainedDamage);
         const newUnits = Math.floor(stealLifePoints / getUnitById(aUnit.id).hitPoints);
-        console.log(`${newUnits} ${aUnit.id} are created`);
+        log(`${newUnits} ${aUnit.id} are created`);
         attackingStack.size += newUnits;
         attackingStack.loss -= newUnits;
         battleLog.attacker.unitsLoss -= newUnits;
@@ -977,7 +980,7 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
           defenderUnitLoss = defendingStack.size;
         }
 
-        console.log(`\t\t damage=${damage}+${sustainedDamage}, loss=${defenderUnitLoss}`);
+        log(`\t\t damage=${damage}+${sustainedDamage}, loss=${defenderUnitLoss}`);
         const battleLog: EngagementLog = {
           type: 'additionalStrike',
           attacker: {
@@ -1005,7 +1008,7 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
           const stealPower = aUnit.abilities.find(d => d.name === 'stealLife').extra || 5;
           const stealLifePoints = (stealPower as number) / 100 * (totalDamage - sustainedDamage);
           const newUnits = Math.floor(stealLifePoints / getUnitById(aUnit.id).hitPoints);
-          console.log(`${newUnits} ${aUnit.id} are created`);
+          log(`${newUnits} ${aUnit.id} are created`);
           attackingStack.size += newUnits;
           attackingStack.loss -= newUnits;
           battleLog.attacker.unitsLoss -= newUnits;
@@ -1050,7 +1053,7 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
           totalDamage = attackingStack.size * aUnit.hitPoints;
           attackerUnitLoss = attackingStack.size;
         }
-        console.log(`\t\t counter damage=${damage}+${sustainedDamage}, loss=${attackerUnitLoss}`);
+        log(`\t\t counter damage=${damage}+${sustainedDamage}, loss=${attackerUnitLoss}`);
 
         const battleLog: EngagementLog = {
           type: 'counter',
@@ -1079,7 +1082,7 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
           const stealPower = dUnit.abilities.find(d => d.name === 'stealLife').extra || 5;
           const stealLifePoints = (stealPower as number) / 100 * (totalDamage - sustainedDamage);
           const newUnits = Math.floor(stealLifePoints / getUnitById(dUnit.id).hitPoints);
-          console.log(`${newUnits} ${dUnit.id} are created`);
+          log(`${newUnits} ${dUnit.id} are created`);
           defendingStack.size += newUnits;
           defendingStack.loss -= newUnits;
           battleLog.defender.unitsLoss -= newUnits;
@@ -1121,7 +1124,7 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
         totalDamage = defendingStack.size * dUnit.hitPoints;
         defenderUnitLoss = defendingStack.size;
       }
-      console.log(`\t\t damage=${damage}+${sustainedDamage}, loss=${defenderUnitLoss}`);
+      log(`\t\t damage=${damage}+${sustainedDamage}, loss=${defenderUnitLoss}`);
 
       battleReport.engagement.logs.push({
         type: 'secondary',
@@ -1242,8 +1245,8 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
     battleReport.result.isSuccessful = false;
   }
 
-  console.log('');
-  console.log('>> Applying postbattle report ');
+  log('');
+  log('>> Applying postbattle report ');
 
 
   // Calculate any post battle effects from enchantments or spells/items
@@ -1357,7 +1360,7 @@ export const resolveBattle = (attacker: Mage, defender: Mage, battleReport: Batt
   Object.keys(landResult.landGain).forEach(key => {
     attacker[key] += landResult.landGain[key];
   });
-  battleReport.landResult = _.cloneDeep(landResult);
+  battleReport.landResult = structuredClone(landResult);
 
   if (defender.forts <= 0) {
     defender.status = 'defeated';

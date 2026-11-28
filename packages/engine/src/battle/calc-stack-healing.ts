@@ -37,7 +37,6 @@ export const calcHealing = (stack: BattleStack) => {
     // stack.loss -= unitsHealed;
     // stack.size += unitsHealed;
     totalUnitsHealed += unitsHealed;
-    // console.log(`healing ${stack.unit.name} = ${unitsHealed}`);
   }
 
   // Unit based healing

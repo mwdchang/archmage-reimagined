@@ -8,8 +8,8 @@
           You have {{ numItems }} items in your inventory storage.
           <br>
           <br>
-          You can sell your surplus items in 
-          <router-link :to="{ name: 'market', query: { type: 'sell' }}"> Peddler's Lane </router-link>
+          You can sell your surplus items in
+          <router-link :to="{ name: 'market', query: { type: 'sell' } }"> Peddler's Lane </router-link>
         </div>
       </div>
     </div>
@@ -27,7 +27,7 @@
           <tbody>
             <tr v-for="(item, _idx) of usableItems" :key="item.id">
               <td>
-                <router-link :to="{ name: 'viewItem', params: { id: item.id }}"> {{ item.name }} </router-link>
+                <router-link :to="{ name: 'viewItem', params: { id: item.id } }"> {{ item.name }} </router-link>
               </td>
               <!--<td>{{ item.attributes.join(', ') }}</td>-->
               <td class="text-right">{{ item.amount }}</td>
@@ -35,8 +35,9 @@
           </tbody>
         </table>
         <div v-if="itemList.length > 0 && layout === 'cards'" class="min-w-[10rem]">
-          <div v-for="(item, _idx) of usableItems" :key="item.id" class="rounded border border-[#333] bg-[#181818] m-2 p-2">
-            <router-link :to="{ name: 'viewItem', params: { id: item.id }}"> {{ item.name }} </router-link>
+          <div v-for="(item, _idx) of usableItems" :key="item.id"
+            class="rounded border border-[#333] bg-[#181818] m-2 p-2">
+            <router-link :to="{ name: 'viewItem', params: { id: item.id } }"> {{ item.name }} </router-link>
             <div class="grid grid-cols-[1fr_2fr] gap-x-4">
               <div>Amount</div>
               <div>{{ item.amount }}</div>
@@ -48,7 +49,7 @@
           You do not have any items in your inventory.
         </div>
       </div>
-      <div> 
+      <div>
         <section class="form max-w-[20rem]">
           <div class="form-tabs">
             <div class="tab" :class="{ active: tabView === 'instant' }" @click="changeView('instant')">Instant</div>
@@ -59,7 +60,8 @@
           <div v-if="tabView === 'instant'">
             <label>Use item</label>
             <select v-model="selected" v-if="usableItems.length > 0">
-              <option v-for="item of usableItems" :key="item.id" :value="item.id">{{ item.name }} ({{ item.amount }})</option>
+              <option v-for="item of usableItems" :key="item.id" :value="item.id">{{ item.name }} ({{ item.amount }})
+              </option>
             </select>
 
             <label>Target</label>
@@ -67,23 +69,16 @@
             <input type="text" v-model="target" />
             -->
 
-            <Autocomplete 
-              v-if="!target"
-              @selected-value="setAutoComplete"
-              :options-fn="searchMageRank" 
-            />
+            <Autocomplete v-if="!target" @selected-value="setAutoComplete" :options-fn="searchMageRank" />
             <div v-else class="row mb-4 text-[#18d]">
-              <div>{{ target.label }} (#{{ target.id}})</div>
-              <svg-icon name="remove" size="1.5rem" @click="target = null" /> 
+              <div>{{ target.label }} (#{{ target.id }})</div>
+              <svg-icon name="remove" size="1.5rem" @click="target = null" />
             </div>
 
             <label># of times</label>
             <input type="number" v-model="turns" />
 
-            <ActionButton 
-              :disabled="selected === ''"
-              :proxy-fn="useItem"
-              :label="'Use Item'" />
+            <ActionButton :disabled="selected === ''" :proxy-fn="useItem" :label="'Use Item'" />
           </div>
           <div v-if="tabView === 'battle'">
             <p>
@@ -136,6 +131,7 @@ const tabView = ref('instant');
 const changeView = (v: string) => {
   tabView.value = v;
   selected.value = '';
+  itemResult.value = [];
 };
 
 const mageStore = useMageStore();
@@ -163,7 +159,7 @@ const usableItems = computed(() => {
     } else if (tabView.value === 'instant') {
       return attrs.includes('oneUse') && attrs.includes('instant');
     } else {
-      return attrs.includes('unique'); 
+      return attrs.includes('unique');
     }
   });
 });
@@ -172,8 +168,8 @@ const usableItems = computed(() => {
 const searchMageRank = async (val: string) => {
   const results = await API.get<MageRank[]>(`/search-mage?searchStr=${val}`);
   return results.data.map(d => {
-    return { 
-      label: d.name, id: d.id.toString() 
+    return {
+      label: d.name, id: d.id.toString()
     };
   });
 }
@@ -183,10 +179,10 @@ const setAutoComplete = (val: any) => {
 }
 
 const useItem = async () => {
-  const res = (await API.post('item', { 
-    itemId: selected.value, 
-    num: turns.value, 
-    target: target.value 
+  const res = (await API.post('item', {
+    itemId: selected.value,
+    num: turns.value,
+    target: target.value
   })).data;
 
   if (res.r) {

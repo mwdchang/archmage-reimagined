@@ -12,7 +12,7 @@
     <section class="flex flex-row items-start gap-2 mt-[10px]">
 
       <div v-if="showArmy">
-        <table class="mb-2"> 
+        <table class="mb-2">
           <tbody>
             <tr>
               <td>Unit</td>
@@ -21,11 +21,12 @@
               <td class="text-right">Power</td>
             </tr>
             <tr v-for="(u, _idx) of unitsStatus" :key="u.id">
-              <td> 
-                <router-link :to="{ name: 'viewUnit', params: { id: u.id }}"> {{ u.name }} </router-link>
+              <td>
+                <router-link :to="{ name: 'viewUnit', params: { id: u.id } }"> {{ u.name }} </router-link>
               </td>
-              <td v-if="layout === 'table'" class="text-right"> 
-                {{ readableNumber(u.upkeep.geld) }} / {{ readableNumber(u.upkeep.mana) }} / {{ readableNumber(u.upkeep.population) }} 
+              <td v-if="layout === 'table'" class="text-right">
+                {{ readableNumber(u.upkeep.geld) }} / {{ readableNumber(u.upkeep.mana) }} / {{
+                  readableNumber(u.upkeep.population) }}
               </td>
               <td class="text-right pl-[10px]"> {{ readableNumber(u.size) }} </td>
               <td class="text-right"> {{ (100 * u.powerPercentage).toFixed(2) }}%</td>
@@ -65,9 +66,11 @@
           <tbody>
             <tr v-for="spell of castingSpells" :key="spell.id">
               <td>
-                <router-link :to="{ name: 'viewSpell', params: { id: spell.id }}"> {{ spell.name }} </router-link>
+                <router-link :to="{ name: 'viewSpell', params: { id: spell.id } }"> {{ spell.name }} </router-link>
               </td>
-              <td><magic :magic="spell.magic" small /></td>
+              <td>
+                <magic :magic="spell.magic" small />
+              </td>
               <td class="text-right">{{ spell.castingTurn }}</td>
               <td class="text-right">{{ readableNumber(spell.castingCost) }}</td>
             </tr>
@@ -77,7 +80,7 @@
           <div class="rounded border border-[#333] bg-[#181818] m-2 p-2" v-for="spell of castingSpells" :key="spell.id">
             <div class="row">
               <magic :magic="spell.magic" small />
-              <router-link :to="{ name: 'viewSpell', params: { id: spell.id }}"> {{ spell.name }} </router-link>
+              <router-link :to="{ name: 'viewSpell', params: { id: spell.id } }"> {{ spell.name }} </router-link>
             </div>
             <div class="grid grid-cols-[1fr_2fr] gap-x-4">
               <div>Turns</div>
@@ -105,7 +108,8 @@
           <div v-if="tabView !== 'battle'">
             <label>Select spell</label>
             <select v-model="selected" v-if="spells.length > 0" class="max-w-[175px]" tabindex=1>
-              <option v-for="spell of castingSpells" :key="spell.id" :value="spell.id">{{ spell.name }} ({{ Math.floor(mageStore.mage!.currentMana / spell.castingCost) }})</option>
+              <option v-for="spell of castingSpells" :key="spell.id" :value="spell.id">{{ spell.name }} ({{
+                Math.floor(mageStore.mage!.currentMana / spell.castingCost) }})</option>
             </select>
 
             <div v-if="tabView === 'spell'">
@@ -113,14 +117,10 @@
               <!--
               <input type="text" v-model="target" tabindex=2 />
               -->
-              <Autocomplete 
-                v-if="!target"
-                @selected-value="setAutoComplete"
-                :options-fn="searchMageRank" 
-              />
+              <Autocomplete v-if="!target" @selected-value="setAutoComplete" :options-fn="searchMageRank" />
               <div v-else class="row mb-4 text-[#18d]">
-                <div>{{ target.label }} (#{{ target.id}})</div>
-                <svg-icon name="remove" size="1.5rem" @click="target = null" /> 
+                <div>{{ target.label }} (#{{ target.id }})</div>
+                <svg-icon name="remove" size="1.5rem" @click="target = null" />
               </div>
 
             </div>
@@ -128,9 +128,7 @@
             <label># of times</label>
             <input type="number" v-model="turns" tabindex=3 />
 
-            <ActionButton 
-              :proxy-fn="castSpell"
-              :label="'Cast spell'" />
+            <ActionButton :proxy-fn="castSpell" :label="'Cast spell'" />
 
           </div>
           <div v-else>
@@ -222,6 +220,7 @@ const unitsStatus = computed(() => {
 const changeView = (v: string) => {
   tabView.value = v;
   selected.value = '';
+  spellResult.value = [];
   if (tabView.value !== 'summon') {
     showArmy.value = false;
   }
@@ -231,8 +230,8 @@ const changeView = (v: string) => {
 const searchMageRank = async (val: string) => {
   const results = await API.get<MageRank[]>(`/search-mage?searchStr=${val}`);
   return results.data.map(d => {
-    return { 
-      label: d.name, id: d.id.toString() 
+    return {
+      label: d.name, id: d.id.toString()
     };
   });
 }
@@ -291,5 +290,4 @@ td {
   padding-top: 1px;
   padding-bottom: 1px;
 }
-
 </style>
