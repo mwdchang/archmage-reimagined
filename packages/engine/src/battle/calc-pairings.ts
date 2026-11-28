@@ -1,13 +1,9 @@
 import type { Unit } from "shared/src/unit";
 import type { BattleStack } from 'shared/src/battle';
 import { isFlying, isRanged } from "../base/unit";
+import { createLogger } from "../logger";
 
-const DEBUG = true;
-const log = (...args: any) => {
-  if (DEBUG === true) {
-    console.log.apply(console, args);
-  }
-};
+const log = createLogger('War');
 
 // Check if a can attack b
 const canAttackPrimary = (a: Unit, b: Unit) => {

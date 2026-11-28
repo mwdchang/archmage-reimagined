@@ -1,3 +1,7 @@
+import { createLogger } from "../logger";
+
+const log = createLogger('War');
+
 export const calcPillageProbability = (
   attackerArmySize: number,
   defenderArmySize: number,
@@ -10,11 +14,11 @@ export const calcPillageProbability = (
 
 
   const attackerDensity = attackerArmySize / (Math.sqrt(defenderArmySize) * alpha);
-  console.log('defend power', defendPower);
-  console.log('attac density', attackerDensity);
+  log('defend power', defendPower);
+  log('attac density', attackerDensity);
 
   const raw = 1 - defendPower * attackerDensity;
-  console.log('raw', raw);
+  log('raw', raw);
 
   return Math.min(Math.max(0.02, raw), 0.98);
 }
