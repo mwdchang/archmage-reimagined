@@ -451,8 +451,6 @@ onBeforeUnmount(() => {
   background-image:
     repeating-radial-gradient(ellipse at 50% 48%, transparent 0 43px, #c4a15b12 44px, transparent 45px 86px),
     radial-gradient(ellipse at 50% 45%, #3b2b18 0%, #21180f 48%, #0d0a07 100%);
-  border: 3px double #51452e;
-  border-radius: 3px;
   box-shadow: inset 0 0 0 5px #100c08, inset 0 0 28px #000, 0 8px 24px #0009;
 }
 
