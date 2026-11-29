@@ -4,8 +4,8 @@ import _ from 'lodash';
 import dagre from "@dagrejs/dagre"
 import { SkillGraph } from "shared/src/skills"
 
-const nodeW = 240;
-const nodeH = 70;
+const nodeW = 326;
+const nodeH = 112;
 
 export const layoutSkillGraph = (skillGraph: SkillGraph) => {
   const g = new dagre.graphlib.Graph();
@@ -21,6 +21,7 @@ export const layoutSkillGraph = (skillGraph: SkillGraph) => {
   for (const node of skillGraph.nodes) {
     g.setNode(node.id, {
       label: node.name,
+      description: node.description,
       width: nodeW,
       height: nodeH
     })

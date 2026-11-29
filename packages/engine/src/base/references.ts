@@ -64,6 +64,11 @@ export const getAllUnits = (): Readonly<Unit[]> => {
   return [...unitMap.values()];
 }
 
+export const getRandomUnitId = (): string => {
+  const keys = Array.from(unitMap.keys());
+  return keys[Math.floor(Math.random() * keys.length)];
+}
+
 export const getRecruitableUnits = (magic: string): Unit[] => {
   const recruitables: Unit[] = [];
 

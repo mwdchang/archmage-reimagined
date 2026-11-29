@@ -131,6 +131,7 @@ export const getActiveEffectsForBattle = (
 }
 
 
+// FIXME: Accommodate for temporory units
 const applySkillLevelToEffect = (effect: Effect, level: number) => {
   const effectClone = structuredClone(effect);
   if (effectClone.effectType === E.BattleEffect || effectClone.effectType === E.PrebattleEffect) {
@@ -154,6 +155,10 @@ const applySkillLevelToEffect = (effect: Effect, level: number) => {
   }
   if (effectClone.effectType === E.CastingEffect) {
     return applySkillLevelToCastingEffect(effectClone as any, level);
+  }
+
+  if (effectClone.effectType === E.TemporaryUnitEffect) {
+    return applySkillLevelToTemporaryUnitEffect(effectClone as any, level);
   }
 
   throw new Error(`Skill boosting for : ${effect.effectType} not implemented`);
@@ -284,4 +289,9 @@ const applySkillLevelToKingdomBuildingsEffect = (effect: KingdomBuildingsEffect,
   return effect;
 }
 
-
+const applySkillLevelToTemporaryUnitEffect = (effect: TemporaryUnitEffect, level: number) => {
+  for (const magic of Object.keys(effect.magic) as AllowedMagic[]) {
+    effect.magic[magic].value.min *= level;
+    effect.magic[magic].value.max *= level;
+  }
+}

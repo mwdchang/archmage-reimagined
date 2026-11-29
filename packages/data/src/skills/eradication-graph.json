@@ -79,52 +79,12 @@
     ]
   },
   {
-    "id": "resilence",
-    "name": "Resilence",
-    "magic": "eradication",
-    "description": "Increase the abilities of your dwarven troops",
-    "maxLevel": 10,
-    "prereqs": {
-      "hearth": 3
-    },
-    "effects": [
-      {
-        "effectType": "BattleEffect",
-        "target": "self",
-        "targetType": "all",
-        "filters": [
-          { "race": [ "dwarf"] }
-        ],
-        "trigger": null,
-        "effects": [
-          {
-            "effectType": "UnitAttrEffect",
-            "checkResistance": false,
-            "attributes": {
-              "hitPoints": {
-                "rule": "percentage",
-                "magic": {
-                  "ascendant": { "value": 0.03 },
-                  "verdant": { "value": 0.03 },
-                  "eradication": { "value": 0.03 },
-                  "nether": { "value": 0.03 },
-                  "phantasm": { "value": 0.03 }
-                }
-              }
-            }
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "songOfMight",
     "name": "Song of Might",
     "magic": "eradication",
     "description": "Increase the abilities of your giants",
     "maxLevel": 10,
     "prereqs": {
-      "resilence": 3
     },
     "effects": [
       {

@@ -1,5 +1,5 @@
 <template>
-  <main>
+  <main class="w-full">
     <div class="view-header-row">
       <ImageProxy src="/images/ui/skill.png" />
       <div>
@@ -22,7 +22,7 @@
     </div>
 
     <!-- Tech tree/graph -->
-    <section v-if="selectedGraph">
+    <section v-if="selectedGraph" class="w-full">
       <div v-if="errorStr" class="error absolute">{{ errorStr }}</div>
       <SkillGraphDisplay 
         :graph="selectedGraph" 

@@ -1,7 +1,7 @@
 import { EffectOrigin, KingdomArmyEffect, KingdomArmyEffectRules } from "shared/src/effects";
 import { Mage } from "shared/src/mage";
 import { getMaxSpellLevels, getUnitById } from "../base/references";
-import { between, randomBM } from "../random";
+import { between } from "../random";
 import { matchesFilter } from "../base/unit";
 
 
