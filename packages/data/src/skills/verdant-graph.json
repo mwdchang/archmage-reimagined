@@ -1,7 +1,7 @@
 [
   {
-    "id": "bountifulHarvest",
-    "name": "Bountiful Harvest",
+    "id": "harvest",
+    "name": "Harvest",
     "magic": "verdant",
     "description": "Your kingdom is enriched by surplus harvests",
     "maxLevel": 10,
@@ -22,13 +22,13 @@
     ]
   },
   {
-    "id": "forestWatch",
-    "name": "Forest Watch",
+    "id": "watchTower",
+    "name": "Watch Tower",
     "magic": "verdant",
-    "description": "Elite archers can snipe your enemies before they come into range",
+    "description": "Elite archers can snipe your enemies",
     "maxLevel": 10,
     "prereqs": {
-      "bountifulHarvest": 2
+      "harvest": 2
     },
     "effects": [
       {
@@ -72,10 +72,9 @@
     "id": "animalMastery",
     "name": "Animal Mastery",
     "magic": "verdant",
-    "description": "Tougher animals",
+    "description": "Increase animal AP and HP",
     "maxLevel": 20,
     "prereqs": {
-      "bountifulHarvest": 4
     },
     "effects": [
       {
@@ -96,11 +95,11 @@
               "primaryAttackPower,secondaryAttackPower,hitPoints": {
                 "rule": "percentage",
                 "magic": {
-                  "ascendant": { "value": 0.01 },
-                  "verdant": { "value": 0.01 },
-                  "eradication": { "value": 0.01 },
-                  "nether": { "value": 0.01 },
-                  "phantasm": { "value": 0.01 }
+                  "ascendant": { "value": 0.02 },
+                  "verdant": { "value": 0.02 },
+                  "eradication": { "value": 0.02 },
+                  "nether": { "value": 0.02 },
+                  "phantasm": { "value": 0.02 }
                 }
               }
             }
@@ -113,8 +112,8 @@
     "id": "naturesFury",
     "name": "Nature's Fury",
     "magic": "verdant",
-    "description": "",
-    "maxLevel": 3,
+    "description": "Empower beasts with deadly precision and piercing attacks.",
+    "maxLevel": 4,
     "prereqs": {
       "animalMastery": 10
     },
@@ -183,13 +182,13 @@
     ]
   },
   {
-    "id": "sylvanVeil",
-    "name": "Sylvan Veil",
+    "id": "farSight",
+    "name": "Far Sight",
     "magic": "verdant",
-    "description": "",
-    "maxLevel": 5,
+    "description": "Increase the power of all your ranged units",
+    "maxLevel": 15,
     "prereqs": {
-      "forestWatch": 5
+      "watchTower": 5
     },
     "effects": [
       {
@@ -198,7 +197,7 @@
         "targetType": "all",
         "filters": [
           { 
-            "magic": ["verdant"]
+            "primaryAttackType": ["ranged"]
           }
         ],
         "trigger": null,
@@ -207,14 +206,14 @@
             "effectType": "UnitAttrEffect",
             "checkResistance": false,
             "attributes": {
-              "abilities": {
-                "rule": "add",
+              "primaryAttackPower": {
+                "rule": "percentage",
                 "magic": {
-                  "ascendant": { "value": { "name": "evade", "extra": 0.01 } },
-                  "verdant": { "value": { "name": "evade", "extra": 0.01 } },
-                  "eradication": { "value": { "name": "evade", "extra": 0.01 } },
-                  "nether": { "value": { "name": "evade", "extra": 0.01 } },
-                  "phantasm": { "value": { "name": "evade", "extra": 0.01 } }
+                  "ascendant": { "value": 0.2 },
+                  "verdant": { "value": 0.2 },
+                  "eradication": { "value": 0.2 },
+                  "nether": { "value": 0.2 },
+                  "phantasm": { "value": 0.2 }
                 }
               }
             }

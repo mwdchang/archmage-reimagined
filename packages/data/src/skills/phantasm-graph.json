@@ -76,5 +76,91 @@
         ]
       }
     ]
+  },
+  {
+    "id": "concussion",
+    "name": "Concussion",
+    "magic": "phantasm",
+    "description": "Reduce enemy effectiveness in battle",
+    "maxLevel": 8,
+    "prereqs": {
+      "spellMastery": 8
+    },
+    "effects": [
+      {
+        "effectType": "BattleEffect",
+        "target": "opponents",
+        "targetType": "random",
+        "filters": null,
+        "trigger": {
+          "min": 1,
+          "max": 2
+        },
+        "effects": [
+          {
+            "effectType": "UnitAttrEffect",
+            "checkResistance": true,
+            "attributes": {
+              "primaryAttackPower": {
+                "rule": "percentage",
+                "magic": {
+                  "ascendant": { "value": -0.05 },
+                  "verdant": { "value": -0.05 },
+                  "eradication": { "value": -0.05 },
+                  "nether": { "value": -0.05 },
+                  "phantasm": { "value": -0.05 }
+                }
+              },
+              "hitPoints": {
+                "rule": "percentage",
+                "magic": {
+                  "ascendant": { "value": -0.05 },
+                  "verdant": { "value": -0.05 },
+                  "eradication": { "value": -0.05 },
+                  "nether": { "value": -0.05 },
+                  "phantasm": { "value": -0.05 }
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mirage",
+    "name": "Mirage",
+    "magic": "phantasm",
+    "description": "Conjure random units to fight on your behalf",
+    "maxLevel": 5,
+    "prereqs": {
+      "spellMastery": 10,
+      "concussion": 5
+    },
+    "effects": [
+      {
+        "effectType": "PrebattleEffect",
+        "target": "self",
+        "targetType": "all",
+        "filters": null,
+        "trigger": null,
+        "effects": [
+          {
+            "effectType": "TemporaryUnitEffect",
+            "checkResistance": false,
+            "unitId": "",
+            "rule": "set", 
+            "target": null,
+            "magic": {
+              "ascendant": { "value": { "min": 8, "max": 15 } },
+              "verdant": { "value": { "min": 8, "max": 15 } },
+              "eradication": { "value": { "min": 8, "max": 15 } },
+              "nether": { "value": { "min": 8, "max": 15 } },
+              "phantasm": { "value": { "min": 8, "max": 15 } }
+            }
+          }
+        ]
+      }     
+    ]
   }
 ]

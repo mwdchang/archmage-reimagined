@@ -17,13 +17,13 @@ import {
 } from 'shared/src/effects';
 import { between, betweenInt, randomBM, randomInt, randomWeighted } from './random';
 import { hasAbility, isRanged } from "./base/unit";
-import { getSpellById, getItemById, getUnitById, getMaxSpellLevels, getAllUniqueItems, getSkillById } from './base/references';
+import { getSpellById, getUnitById, getMaxSpellLevels, getRandomUnitId } from './base/references';
 import {
   currentSpellLevel,
   totalLand,
   totalNetPower,
 } from './base/mage';
-import { BattleReport, BattleStack, BattleEffectLog, EngagementLog, BattleSpellResult, BattleItemResult } from 'shared/src/battle';
+import { BattleReport, BattleStack, BattleEffectLog, EngagementLog } from 'shared/src/battle';
 
 // Various battle helpers
 import { calcBattleOrders } from './battle/calc-battle-orders';
@@ -345,7 +345,11 @@ const applyTemporaryUnitEffect = (
     mage.currentPopulation -= value;
   }
 
-  const newStacks = prepareBattleStack([{ id: tempEffect.unitId, size: value }], '');
+  const tempUnitId = tempEffect.unitId !== '' ?
+    tempEffect.unitId :
+    getRandomUnitId();
+
+  const newStacks = prepareBattleStack([{ id: tempUnitId, size: value }], '');
   newStacks[0].isTemporary = true;
   return newStacks[0];
 }

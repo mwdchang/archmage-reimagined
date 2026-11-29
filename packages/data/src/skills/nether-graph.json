@@ -3,7 +3,7 @@
     "id": "miasma",
     "name": "Miasma",
     "magic": "nether",
-    "description": "Stentch of decay fills the air, render the kingdom unlivable except for the foulest creatures",
+    "description": "Stentch of decay render the kingdom unlivable except for the foulest creatures",
     "maxLevel": 10,
     "prereqs": {},
     "effects": [
@@ -45,7 +45,7 @@
     "id": "blight",
     "name": "Blight",
     "magic": "nether",
-    "description": "Blight transfer from army to army, destroying crops and farming land",
+    "description": "Destroys farmlands",
     "maxLevel": 10,
     "prereqs": {
       "miasma": 3
@@ -76,7 +76,7 @@
     "id": "undeadMastery",
     "name": "Undead Mastery",
     "magic": "nether",
-    "description": "",
+    "description": "Increase the power of your undeads",
     "maxLevel": 10,
     "prereqs": {
     },
@@ -114,7 +114,7 @@
     "id": "demonMastery",
     "name": "Demon Mastery",
     "magic": "nether",
-    "description": "",
+    "description": "Increase the poewr of your demons",
     "maxLevel": 10,
     "prereqs": {
       "undeadMastery": 4
