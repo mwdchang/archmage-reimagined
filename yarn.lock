@@ -113,10 +113,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@electric-sql/pglite@npm:^0.5.3":
-  version: 0.5.7
-  resolution: "@electric-sql/pglite@npm:0.5.7"
-  checksum: 10c0/ca63633f98b7d2fbeb50b715f7d16143fe874f74a7f1270bd182840ff921b9486f302c0bbbdda906a792baff634fef51a4f60a5f8490aac78d513cc5cd5776e7
+"@electric-sql/pglite@npm:^0.6.1":
+  version: 0.6.1
+  resolution: "@electric-sql/pglite@npm:0.6.1"
+  checksum: 10c0/4898b81c35fef671c78ea0867097c399f281f99cb2d2c8a4fed246f12a4e079744613d1901393e95efbc97cc89db354ec1cefb0ae3fcf5e303e5f875c38c9c5d
   languageName: node
   linkType: hard
 
@@ -2888,7 +2888,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "data-adapter@workspace:packages/data-adapter"
   dependencies:
-    "@electric-sql/pglite": "npm:^0.5.3"
+    "@electric-sql/pglite": "npm:^0.6.1"
     "@types/bcryptjs": "npm:^3.0.0"
     shared: "workspace:*"
     typescript: "npm:^7.0.2"
