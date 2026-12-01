@@ -29,6 +29,9 @@ io.on('connection', (socket: Socket) => {
 httpServer.listen(3000);
 */
 
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
@@ -39,7 +42,15 @@ import { MAX_AGE, verifyAccessToken } from 'shared/src/auth';
 import { NameError } from 'shared/src/errors';
 
 
-const PORT = 3000;
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const PORT = Number(process.env.PORT) || 3000;
+const DB_DIR = process.env.DB_DIR || './archmage-db';
+const CLIENT_DIST_DIR = path.resolve(
+  process.env.CLIENT_DIST_DIR || path.join(__dirname, '../../client/dist')
+);
+
 const app = express();
 const router = express.Router();
 
@@ -47,9 +58,15 @@ const router = express.Router();
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
-app.use(verifyAccessToken);
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api')) {
+    return verifyAccessToken(req, res, next);
+  }
+  return next();
+});
 
-const dataAdapter = new PGliteDataAdapter();
+fs.mkdirSync(path.dirname(path.resolve(DB_DIR)), { recursive: true });
+const dataAdapter = new PGliteDataAdapter(DB_DIR);
 const engine = new Engine(dataAdapter);
 
 router.post('/api/explore', async (req: any, res) => {
@@ -467,6 +484,17 @@ router.post('/api/delete-mails', async (req: any, res) => {
 //
 
 app.use(router);
+
+const clientIndexHtml = path.join(CLIENT_DIST_DIR, 'index.html');
+if (fs.existsSync(clientIndexHtml)) {
+  app.use(express.static(CLIENT_DIST_DIR));
+  app.use((req, res, next) => {
+    if (req.method === 'GET' && !req.path.startsWith('/api')) {
+      return res.sendFile(clientIndexHtml);
+    }
+    return next();
+  });
+}
 
 app.listen(PORT, ()=>{
   console.log(`App is listening on port ${PORT}`);
