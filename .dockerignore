@@ -4,6 +4,7 @@
 **/node_modules
 **/dist
 **/archmage-db
+archmage-data
 .yarn/install-state.gz
 *.sav
 reports

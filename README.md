@@ -39,21 +39,21 @@ Build the image from the repository root:
 docker build -t archmage-reimagined .
 ```
 
-Run the container with a volume mounted at `/data` for PGlite persistence (Docker auto-creates `archmage-data` if omitted, or you can create it explicitly):
+Run the container(the container runs as `node`, UID/GID `1000`)
 ```bash
 docker volume create archmage-data
-docker run -p 3000:3000 -v archmage-data:/data archmage-reimagined
-```
+docker run -p 3000:3000 \
+  -v archmage-data:/data \
+  -v /path/to/ui_images:/app/packages/client/dist/images/ui:ro \
+  archmage-reimagined
 
-Or mount a local host directory instead:
-```bash
-docker run -p 3000:3000 -v $(pwd)/archmage-data:/data archmage-reimagined
-```
 
-The app will be available at http://localhost:3000. Optional environment variables:
-- `PORT` (default: `3000`)
-- `DB_DIR` (default: `/data/archmage-db`)
-- `CLIENT_DIST_DIR` (default: `/app/packages/client/dist`)
+# alternatively mount local 
+docker run -p 3000:3000 \
+  -v $(pwd)/archmage-data:/data \
+  -v /path/to/ui_images:/app/packages/client/dist/images/ui:ro \
+  archmage-reimagined
+```
 
 
 ### Acknowledgement
