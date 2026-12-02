@@ -18,7 +18,7 @@
     "d3": "^7.9.0",
     "engine": "workspace:*",
     "marked": "^18.2.1",
-    "pinia": "^4.0.3",
+    "pinia": "^4.1.0",
     "pixi.js": "^8.23.0",
     "shared": "workspace:*",
     "tailwindcss": "^4.3.3",
