@@ -277,9 +277,9 @@ const Q = (v: string) => `'${v.replace(/'/g, "''")}'`;
 export class PGliteDataAdapter extends DataAdapter {
   db: PGlite;
 
-  constructor() {
+  constructor(dataDir: string = './archmage-db') {
     super();
-    this.db = new PGlite('./archmage-db');
+    this.db = new PGlite(dataDir);
   }
 
   // We need to refresh view occasionally

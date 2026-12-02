@@ -33,6 +33,29 @@ This setup has been tested on \*nix-based machines, it should work on Windows wi
 - packages/client: Game client
 
 
+### Docker
+Build the image from the repository root:
+```bash
+docker build -t archmage-reimagined .
+```
+
+Run the container(the container runs as `node`, UID/GID `1000`)
+```bash
+docker volume create archmage-data
+docker run -p 3000:3000 \
+  -v archmage-data:/data \
+  -v /path/to/ui_images:/app/packages/client/dist/images/ui:ro \
+  archmage-reimagined
+
+
+# alternatively mount local 
+docker run -p 3000:3000 \
+  -v $(pwd)/archmage-data:/data \
+  -v /path/to/ui_images:/app/packages/client/dist/images/ui:ro \
+  archmage-reimagined
+```
+
+
 ### Acknowledgement
 Much of this project is inspired by other Archmage-like projects, if you are interested in playing the game closer to the original, please check them out:
 - [TheLord Archmage](https://www.thelord.cl/)

@@ -10,7 +10,8 @@ updates:
     open-pull-requests-limit: 10
     versioning-strategy: increase    
     schedule:
-      interval: "monthly"
+      interval: "cron"
+      cronjob: "0 0 1 */2 *"
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-patch"]
