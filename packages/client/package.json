@@ -17,8 +17,8 @@
     "axios": "^1.21.0",
     "d3": "^7.9.0",
     "engine": "workspace:*",
-    "marked": "^18.2.1",
-    "pinia": "^4.0.3",
+    "marked": "^18.3.0",
+    "pinia": "^4.1.0",
     "pixi.js": "^8.23.0",
     "shared": "workspace:*",
     "tailwindcss": "^4.3.3",
@@ -33,11 +33,11 @@
     "@vitejs/plugin-vue": "^6.0.1",
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/tsconfig": "^0.9.1",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-vue": "^10.12.0",
     "npm-run-all": "^4.1.5",
     "typescript": "~7.0.2",
-    "vite": "^8.3.5",
+    "vite": "^8.4.0",
     "vue-tsc": "^3.3.6"
   }
 }
