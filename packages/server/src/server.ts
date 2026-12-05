@@ -32,7 +32,7 @@ httpServer.listen(3000);
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import express from 'express';
+import express, { Request, Response } from 'express';
 import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
 
@@ -69,7 +69,7 @@ fs.mkdirSync(path.dirname(path.resolve(DB_DIR)), { recursive: true });
 const dataAdapter = new PGliteDataAdapter(DB_DIR);
 const engine = new Engine(dataAdapter);
 
-router.post('/api/explore', async (req: any, res) => {
+router.post('/api/explore', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const { turns } = req.body;
   try {
@@ -83,7 +83,7 @@ router.post('/api/explore', async (req: any, res) => {
   }
 });
 
-router.post('/api/geld', async (req: any, res) => {
+router.post('/api/geld', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const { turns } = req.body;
   try {
@@ -97,7 +97,7 @@ router.post('/api/geld', async (req: any, res) => {
   }
 });
 
-router.post('/api/charge', async (req: any, res) => {
+router.post('/api/charge', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const { turns } = req.body;
   try {
@@ -111,7 +111,7 @@ router.post('/api/charge', async (req: any, res) => {
   }
 });
 
-router.post('/api/build', async (req: any, res) => {
+router.post('/api/build', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const payload = req.body;
   try {
@@ -125,7 +125,7 @@ router.post('/api/build', async (req: any, res) => {
   }
 });
 
-router.post('/api/destroy', async (req: any, res) => {
+router.post('/api/destroy', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const payload = req.body;
   try {
@@ -139,12 +139,12 @@ router.post('/api/destroy', async (req: any, res) => {
   }
 });
 
-router.get('/api/ranklist', async (_req: any, res) => {
+router.get('/api/ranklist', async (_req: Request, res: Response) => {
   const rankList = await engine.rankList('');
   res.status(200).json({ rankList });
 });
 
-router.post('/api/spell', async (req: any, res) => {
+router.post('/api/spell', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const { spellId, num, target } = req.body;
   const result = await engine.castSpell(mage, spellId, num, target);
@@ -153,7 +153,7 @@ router.post('/api/spell', async (req: any, res) => {
   res.status(200).json({ result, mage });
 });
 
-router.post('/api/dispel', async (req: any, res) => {
+router.post('/api/dispel', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const { enchantId, mana } = req.body;
   try {
@@ -167,7 +167,7 @@ router.post('/api/dispel', async (req: any, res) => {
   }
 });
 
-router.post('/api/defence-assignment', async (req: any, res) => {
+router.post('/api/defence-assignment', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const assignment = req.body;
 
@@ -176,7 +176,7 @@ router.post('/api/defence-assignment', async (req: any, res) => {
   res.status(200).json({ mage });
 });
 
-router.post('/api/recruitments', async (req: any, res) => {
+router.post('/api/recruitments', async (req: Request, res: Response) => {
   const mage = await engine.getMageByUser(req.user.username);
   const body = req.body;
 
@@ -189,7 +189,7 @@ router.post('/api/recruitments', async (req: any, res) => {
   }
 });
 
-router.post('/api/disband', async (req: any, res) => {
+router.post('/api/disband', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const body = req.body;
 
@@ -204,7 +204,7 @@ router.post('/api/disband', async (req: any, res) => {
   }
 });
 
-router.post('/api/item', async (req: any, res) => {
+router.post('/api/item', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const { itemId, num, target } = req.body;
   const r = await engine.useItem(mage, itemId, num, target);
@@ -214,7 +214,7 @@ router.post('/api/item', async (req: any, res) => {
 });
 
 
-router.post('/api/research', async (req: any, res) => {
+router.post('/api/research', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const { magic, focus, turns } = req.body;
 
@@ -228,7 +228,7 @@ router.post('/api/research', async (req: any, res) => {
   }
 });
 
-router.post('/api/war', async (req: any, res) => {
+router.post('/api/war', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const { spellId, itemId, stackIds, targetId, battleType } = req.body;
 
@@ -249,31 +249,36 @@ router.post('/api/war', async (req: any, res) => {
 
 });
 
-router.get('/api/report/:id', async (req: any, res) => {
+router.get('/api/report/:id', async (req: Request<{ id: string }>, res: Response) => {
   const mage = await engine.getMageByUser(req.user.username);
   const reportId = req.params.id;
   const report = await engine.getBattleReport(mage, reportId);
   res.status(200).json({ report });
 });
 
-router.get('/api/mage-battles', async (req: any, res) => {
+
+interface MageBattlesQuery {
+  targetId: string;
+  window: string;
+}
+router.get('/api/mage-battles', async (req: Request<{}, {}, {}, MageBattlesQuery>, res: Response) => {
   const mage = await engine.getMageByUser(req.user.username);
   const battles = await engine.getMageBattles(mage, {
-    targetId: req.query.targetId,
-    window: req.query.window
+    targetId: Number(req.query.targetId),
+    window: Number(req.query.window)
   });
   res.status(200).json({ battles });
 });
 
 
-router.get('/api/chronicles', async (req: any, res) => {
+router.get('/api/chronicles', async (req: Request, res: Response) => {
   const mage = await engine.getMageByUser(req.user.username);
   const chronicles = await engine.getChronicles(mage);
   res.status(200).json({ chronicles });
 })
 
 
-router.post('/api/register', async (req, res) => {
+router.post('/api/register', async (req: Request, res: Response) => {
   const { username, password } = req.body;
 
   try {
@@ -291,7 +296,7 @@ router.post('/api/register', async (req, res) => {
   }
 });
 
-router.post('/api/login', async (req, res) => {
+router.post('/api/login', async (req: Request, res: Response) => {
   const { username, password } = req.body;
   const { user } = await engine.login(username, password);
 
@@ -306,12 +311,12 @@ router.post('/api/login', async (req, res) => {
   res.status(200).json({ username: user.username });
 });
 
-router.post('/api/logout', async (req, res) => {
+router.post('/api/logout', async (_req: Request, res: Response) => {
   res.clearCookie('amr-jwt');
   res.status(200).json({})
 });
 
-router.get('/api/login-check', async (req: any, res) => {
+router.get('/api/login-check', async (req: Request, res: Response) => {
   if (req.user && req.user.username) {
     res.status(200).json({ username: req.user.username });
   } else {
@@ -320,7 +325,7 @@ router.get('/api/login-check', async (req: any, res) => {
 });
 
 
-router.post('/api/mage', async (req: any, res) => {
+router.post('/api/mage', async (req: Request, res: Response) => {
   const username = req.user.username;
   const { mageName, magic } = req.body;
   if (username && magic) {
@@ -329,13 +334,13 @@ router.post('/api/mage', async (req: any, res) => {
   }
 });
 
-router.get('/api/mage', async (req: any, res) => {
+router.get('/api/mage', async (req: Request, res: Response) => {
   // console.log('cookies!!! ', req.user.username);
   const mage = await engine.getMageByUser(req.user.username);
   res.status(200).json({ mage });
 });
 
-router.delete('/api/mage', async (req: any, res) => {
+router.delete('/api/mage', async (req: Request, res: Response) => {
   const mage = await engine.getMageByUser(req.user.username);
 
   try {
@@ -343,13 +348,13 @@ router.delete('/api/mage', async (req: any, res) => {
       await engine.removeMage(mage);
     }
     res.status(200).json({});
-  } catch(err) {
+  } catch (err) {
     res.status(400).json({ message: err.message });
   }
 });
 
 
-router.get('/api/search-mage', async (req: any, res) => {
+router.get('/api/search-mage', async (req: Request<{}, {}, {}, { searchStr: string }>, res: Response) => {
   const mage = await engine.getMageByUser(req.user.username);
   if (!mage) {
     res.status(401).json({ message: 'Must login to access search capabilities' });
@@ -361,43 +366,43 @@ router.get('/api/search-mage', async (req: any, res) => {
 });
 
 
-router.get('/api/mage/:id', async (req: any, res) => {
+router.get('/api/mage/:id', async (req: Request, res: Response) => {
   const id = +(req.params.id);
   const mage = await engine.getMageSummary(id);
   res.status(200).json({ mageSummary: mage });
 });
 
-router.post('/api/mages', async (req: any, res) => {
+router.post('/api/mages', async (req: Request, res: Response) => {
   const { ids } = req.body;
   const mages = await engine.getMages(ids);
   res.status(200).json({ mages });
 });
 
-router.get('/api/game-table', async (_req: any, res) => {
+router.get('/api/game-table', async (_req: Request, res: Response) => {
   const settings = await engine.getGameTable();
   res.status(200).json(settings);
 });
 
-router.get('/api/server-clock', async (_req: any, res) => {
+router.get('/api/server-clock', async (_req: Request, res: Response) => {
   const clock = await engine.getServerClock();
   res.status(200).json(clock);
 });
 
-router.get('/api/market-prices', async (_req, res) => {
+router.get('/api/market-prices', async (_req: Request, res: Response) => {
   const result = await engine.getMarketPrices();
   res.status(200).json(result);
 })
 
-router.get('/api/market-items', async (_req, res) => {
+router.get('/api/market-items', async (_req: Request, res: Response) => {
   const result = await engine.getMarketItems();
   res.status(200).json(result);
 });
 
-router.get('/api/market-bids/:priceId', async (req, res) => {
+router.get('/api/market-bids/:priceId', async (req: Request<{ priceId: string }>, res: Response) => {
   // const id = req.params.priceId;
   // const result = await engine.getMarketBids(id);
   // res.status(200).json(result);
-  
+
   const ids = req.params.priceId.split(',').map(d => d.trim());
   let result = [];
   for (const id of ids) {
@@ -407,7 +412,7 @@ router.get('/api/market-bids/:priceId', async (req, res) => {
   res.status(200).json(result);
 });
 
-router.post('/api/market-bids', async (req: any, res) => {
+router.post('/api/market-bids', async (req: Request, res: Response) => {
   const bids = req.body;
   let mage = await engine.getMageByUser(req.user.username);
   mage = await engine.makeMarketBids(mage.id, bids);
@@ -416,7 +421,7 @@ router.post('/api/market-bids', async (req: any, res) => {
 });
 
 
-router.post('/api/sell-item', async (req: any, res) => {
+router.post('/api/sell-item', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
 
   try {
@@ -430,7 +435,7 @@ router.post('/api/sell-item', async (req: any, res) => {
 });
 
 
-router.post('/api/skill', async (req: any, res) => {
+router.post('/api/skill', async (req: Request, res: Response) => {
   const { skillId } = req.body;
   let mage = await engine.getMageByUser(req.user.username);
 
@@ -444,7 +449,7 @@ router.post('/api/skill', async (req: any, res) => {
 });
 
 
-router.post('/api/mails', async (req: any, res) => {
+router.post('/api/mails', async (req: Request, res: Response) => {
   const mail = req.body.mail;
   let mage = await engine.getMageByUser(req.user.username);
 
@@ -457,20 +462,20 @@ router.post('/api/mails', async (req: any, res) => {
 
 });
 
-router.get('/api/mails', async (req: any, res) => {
+router.get('/api/mails', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const mails = await engine.getMails(mage);
   res.status(200).json({ mails });
 });
 
-router.post('/api/read-mails', async (req: any, res) => {
+router.post('/api/read-mails', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const ids = req.body.ids;
   await engine.markAsRead(mage, ids);
   res.status(200).json({});
 });
 
-router.post('/api/delete-mails', async (req: any, res) => {
+router.post('/api/delete-mails', async (req: Request, res: Response) => {
   let mage = await engine.getMageByUser(req.user.username);
   const ids = req.body.ids;
   await engine.deleteMails(mage, ids);
@@ -496,7 +501,7 @@ if (fs.existsSync(clientIndexHtml)) {
   });
 }
 
-app.listen(PORT, ()=>{
+app.listen(PORT, () => {
   console.log(`App is listening on port ${PORT}`);
   console.log('================================');
   console.log('Archmage Reimagined');
@@ -505,7 +510,7 @@ app.listen(PORT, ()=>{
 
 
 // Simple parsing
-let restart = process.argv[2] || 'true';
+const restart = process.argv[2] || 'false';
 
 async function run() {
   await engine.initialize(restart === 'true' ? true : false);

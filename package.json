@@ -14,11 +14,11 @@
   ],
   "scripts": {
     "build:client": "yarn workspace client build-only",
-    "server": "yarn workspace server run dev",
-    "server-resume": "yarn workspace server run dev -- false",
     "client": "yarn workspace client run dev",
-    "dev-r": "concurrently -n server,client -c magenta,green \"yarn run server-resume\" \"yarn run client\"",
-    "dev": "concurrently -n server,client -c magenta,green \"yarn run server\" \"yarn run client\""
+    "server": "yarn workspace server run dev",
+    "server-reset": "yarn workspace server run dev -- true",
+    "dev": "concurrently -n server,client -c magenta,green \"yarn run server\" \"yarn run client\"",
+    "dev-reset": "concurrently -n server,client -c magenta,green \"yarn run server-reset\" \"yarn run client\""
   },
   "devDependencies": {
     "concurrently": "^10.0.7"
