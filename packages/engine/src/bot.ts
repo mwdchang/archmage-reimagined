@@ -5,6 +5,8 @@ import { getMaxSpellLevels, getUnitById } from "./base/references";
 import { v4 as uuidv4 } from 'uuid';
 import { ArmyUnit, Mage } from "shared/src/mage";
 import { betweenInt, randomBM } from "./random";
+import { getAllSkills } from './base/references';
+
 
 export const createBot = (id: number, name: string, magic: AllowedMagic) => {
   const botMage = createMage(id, name, magic, {
@@ -81,6 +83,14 @@ export const createBot = (id: number, name: string, magic: AllowedMagic) => {
     default:
       break;
   }
+
+  // Give random skills to bots
+  const skills = _.shuffle(getAllSkills());
+  for (let i = 0; i < 4; i++) {
+    if (i > skills.length - 1) break;
+    botMage.skills[skills[i].id] = Math.floor(skills[i].maxLevel * Math.random())
+  }
+
   return botMage;
 }
 
