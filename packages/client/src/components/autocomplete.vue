@@ -14,6 +14,7 @@
 
     <div
       v-if="showDropdown && filteredOptions.length"
+      ref="dropdownRef"
       class="absolute top-full left-0 min-w-full border border-[#ccc] rounded-lg bg-[#333] max-h-[150px] overflow-y-auto z-10"
       :class="{ 'right-0': !isTabular }"
     >
@@ -24,6 +25,7 @@
         <li
           v-for="(option, index) in filteredOptions"
           :key="option.id"
+          :ref="(el) => { optionRefs[index] = el as HTMLLIElement | null }"
           class="cursor-pointer"
           :class="[
             isTabular ? 'table-row' : 'p-2',
@@ -56,7 +58,7 @@
 
 <script setup lang="ts">
 import { AutocompleteCandidate } from 'shared/src/common';
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 
 
 const emit = defineEmits<{
@@ -74,6 +76,8 @@ const searchStr = ref('')
 const showDropdown = ref(false)
 const filteredOptions = ref<AutocompleteCandidate[]>([])
 const highlightedIndex = ref(-1)
+const dropdownRef = ref<HTMLDivElement | null>(null)
+const optionRefs = ref<(HTMLLIElement | null)[]>([])
 const isTabular = computed(() => filteredOptions.value.some(option => Array.isArray(option.label)))
 
 const filterOptions = async () => {
@@ -82,6 +86,7 @@ const filterOptions = async () => {
   // )
   // highlightedIndex.value = -1 // reset highlight on new input
 
+  optionRefs.value = [];
   filteredOptions.value = await props.optionsFn(searchStr.value.toLocaleLowerCase());
   showDropdown.value = true;
   highlightedIndex.value = -1 // reset highlight on new input
@@ -98,14 +103,32 @@ const hideDropdown = () => {
 }
 
 // keyboard navigation
+const scrollHighlightedIntoView = async () => {
+  await nextTick();
+  const container = dropdownRef.value;
+  const el = optionRefs.value[highlightedIndex.value];
+  if (!container || !el) return;
+
+  const containerRect = container.getBoundingClientRect();
+  const elRect = el.getBoundingClientRect();
+
+  if (elRect.top < containerRect.top) {
+    container.scrollTop -= containerRect.top - elRect.top;
+  } else if (elRect.bottom > containerRect.bottom) {
+    container.scrollTop += elRect.bottom - containerRect.bottom;
+  }
+}
+
 const highlightNext = () => {
   if (filteredOptions.value.length === 0) return
   highlightedIndex.value = (highlightedIndex.value + 1) % filteredOptions.value.length
+  scrollHighlightedIntoView()
 }
 
 const highlightPrev = () => {
   if (filteredOptions.value.length === 0) return
   highlightedIndex.value = (highlightedIndex.value - 1 + filteredOptions.value.length) % filteredOptions.value.length
+  scrollHighlightedIntoView()
 }
 
 const selectHighlighted = () => {
