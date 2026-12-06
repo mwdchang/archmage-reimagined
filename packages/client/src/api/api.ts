@@ -10,7 +10,8 @@ export const API = axios.create({
 export const searchMageRank = async (val: string) => {
   const results = await API.get<MageRank[]>(`/search-mage?searchStr=${val}`);
   return results.data.map(d => ({
-    label: `${d.name} (#${d.id}) ${d.magic}`,
+    // label: `${d.name} (#${d.id})  ${d.magic}`,
+    label: [`${d.name} (#${d.id})`, d.magic],
     id: d.id.toString()
   }));
 };

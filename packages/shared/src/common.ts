@@ -79,7 +79,7 @@ export const KingdomAdvisorId = -3;
 
 export interface AutocompleteCandidate {
   id: string;
-  label: string;
+  label: string | string[];
 }
 
 
