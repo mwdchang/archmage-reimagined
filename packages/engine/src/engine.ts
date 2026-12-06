@@ -1584,6 +1584,13 @@ class Engine {
       errors.push('Target mage is already defeated');
     }
 
+    if (targetId === mage.id) {
+      errors.push('You cannot attack yourself');
+    }
+    if (errors.length) {
+      return errors;
+    }
+
     // If attacker has offensive enchant by defender, they can always attack
     if (mage.enchantments.some(d => d.casterId === targetId && d.isActive === true)) {
       return [];

@@ -38,7 +38,7 @@
 
           <Autocomplete v-if="!targetMage" @selected-value="setAutoComplete" :options-fn="searchMageRank" />
           <div v-else class="row mb-4 text-[#18d]">
-            <div>{{ targetMage.label }} (#{{ targetMage.id }})</div>
+            <div>{{ targetMage.label[0] }}</div>
             <svg-icon name="remove" size="1.5rem" @click="targetMage = null" />
           </div>
 

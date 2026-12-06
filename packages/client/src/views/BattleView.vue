@@ -23,11 +23,15 @@
       </select>
       <Autocomplete v-if="!targetMage" :options-fn="searchMageRank" @selected-value="setAutoComplete" />
       <div v-else class="row mb-4 text-[#18d]">
-        <div>{{ targetMage.label }} (#{{ targetMage.id }})</div>
+        <div>{{ targetMage.label[0] }}</div>
         <SvgIcon name="remove" size="1.5rem" @click="targetMage = null" />
       </div>
 
       <ActionButton :proxy-fn="prepBattle" :label="'War'" />
+
+      <div v-if="errorStr" class="error">
+        {{ errorStr }}
+      </div>
     </section>
 
     <div>Counters you given out</div>
@@ -125,6 +129,7 @@ const targetId = ref('');
 const targetMage = ref<AutocompleteCandidate | null>(null);
 const involvedBattles = ref<BattleReportSummary[]>([]);
 const mages = ref<{ [key: number]: any }>({});
+const errorStr = ref<string>('');
 
 const battleType = ref('regular');
 
@@ -138,9 +143,16 @@ const defensiveBattles = computed(() => {
 })
 
 const prepBattle = async () => {
+  errorStr.value = '';
+
   if (!mageStore.mage) return;
   const selectedTargetId = targetMage.value?.id ?? targetId.value;
   if (!selectedTargetId) return;
+
+  if (selectedTargetId === mageStore.mage.id.toString()) {
+    errorStr.value = 'You cannot attack yourself';
+    return;
+  }
 
   router.push({
     name: 'battlePrep',
