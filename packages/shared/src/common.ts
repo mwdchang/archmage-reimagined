@@ -122,6 +122,9 @@ export const GameTableSchema = z.object({
     damagedPercentage: z.number(),
     window: z.number(), // In hours
 
+    epidemicRate: z.number().min(0).max(1.0),
+    itemWinkRate: z.number().min(0).max(1.0),
+
     range: z.object({
       min: z.number(),
       max: z.number(),
