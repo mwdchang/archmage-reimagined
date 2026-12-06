@@ -1282,7 +1282,7 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
     }
   }
 
-  activeEffects = getActiveEffects(attacker.mage, E.PostbattleEffect);
+  activeEffects = getActiveEffects(defender.mage, E.PostbattleEffect);
   for (const activeEffect of activeEffects) {
     const origin = activeEffect.origin;
     for (const postbattleEffect of activeEffect.effects as PostbattleEffect[]) {
