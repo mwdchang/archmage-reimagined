@@ -16,7 +16,7 @@
     "build:client": "yarn workspace client build-only",
     "client": "yarn workspace client run dev",
     "server": "yarn workspace server run dev",
-    "server-reset": "yarn workspace server run dev -- true",
+    "server-reset": "RESTART=true yarn workspace server run dev",
     "dev": "concurrently -n server,client -c magenta,green \"yarn run server\" \"yarn run client\"",
     "dev-reset": "concurrently -n server,client -c magenta,green \"yarn run server-reset\" \"yarn run client\""
   },

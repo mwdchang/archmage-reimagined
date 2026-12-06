@@ -50,6 +50,7 @@ const DB_DIR = process.env.DB_DIR || './archmage-db';
 const CLIENT_DIST_DIR = path.resolve(
   process.env.CLIENT_DIST_DIR || path.join(__dirname, '../../client/dist')
 );
+const RESTART = process.env.RESTART === 'true';
 
 const app = express();
 const router = express.Router();
@@ -509,11 +510,8 @@ app.listen(PORT, () => {
 });
 
 
-// Simple parsing
-const restart = process.argv[2] || 'false';
-
 async function run() {
-  await engine.initialize(restart === 'true' ? true : false);
+  await engine.initialize(RESTART);
 }
 
 run();
