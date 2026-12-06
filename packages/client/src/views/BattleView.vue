@@ -4,13 +4,13 @@
       <ImageProxy src="/images/ui/battle.png" />
       <div>
         <div class="section-header">War</div>
-        <div> 
-          All attack type cost 2 turns. 
+        <div>
+          All attack type cost 2 turns.
           <br>- Regular destroys 5% land
           <br>- Siege destroys 10% land
           <br>- Pillage steals geld
           <br>
-          Counters last for {{ mageStore.gameTable?.war.window}} hours.
+          Counters last for {{ mageStore.gameTable?.war.window }} hours.
         </div>
       </div>
     </div>
@@ -21,19 +21,13 @@
         <option value="siege">Siege</option>
         <option value="pillage">Pillage</option>
       </select>
-      <Autocomplete
-        v-if="!targetMage"
-        :options-fn="searchMageRank"
-        @selected-value="setAutoComplete"
-      />
+      <Autocomplete v-if="!targetMage" :options-fn="searchMageRank" @selected-value="setAutoComplete" />
       <div v-else class="row mb-4 text-[#18d]">
         <div>{{ targetMage.label }} (#{{ targetMage.id }})</div>
         <SvgIcon name="remove" size="1.5rem" @click="targetMage = null" />
       </div>
 
-      <ActionButton 
-        :proxy-fn="prepBattle"
-        :label="'War'" />
+      <ActionButton :proxy-fn="prepBattle" :label="'War'" />
     </section>
 
     <div>Counters you given out</div>
@@ -47,17 +41,17 @@
           <td class="text-right"> Time </td>
         </tr>
         <tr v-for="(summary, idx) of offensiveBattles" :key="summary.id">
-          <td> 
+          <td>
             <div class="row">
-              <magic :magic="mages[summary.defenderId]?.magic" small /> 
-              <router-link :to="{ name: 'mage', params: { mageId: summary.defenderId }}">
-                {{ summary.defenderName }} (#{{ summary.defenderId }}) 
+              <magic :magic="mages[summary.defenderId]?.magic" small />
+              <router-link :to="{ name: 'mage', params: { mageId: summary.defenderId } }">
+                {{ summary.defenderName }} (#{{ summary.defenderId }})
               </router-link>
             </div>
           </td>
           <td>
             <div v-if="['pillage', 'regular', 'siege'].includes(summary.attackType)">
-              <router-link :to="{ name: 'battleResult', params: { id: summary.id }}">
+              <router-link :to="{ name: 'battleResult', params: { id: summary.id } }">
                 {{ readableStr(summary.attackType) }}
               </router-link>
             </div>
@@ -71,7 +65,7 @@
         </tr>
       </tbody>
     </table>
-    <br/>
+    <br />
 
     <div>Counters you received</div>
     <table class="min-w-[30rem]">
@@ -84,17 +78,17 @@
           <td class="text-right"> Time </td>
         </tr>
         <tr v-for="(summary, idx) of defensiveBattles" :key="summary.id">
-          <td> 
+          <td>
             <div class="row">
-              <magic :magic="mages[summary.attackerId]?.magic" small /> 
-              <router-link :to="{ name: 'mage', params: { mageId: summary.attackerId }}">
-                {{ summary.attackerName }} (#{{ summary.attackerId }}) 
+              <magic :magic="mages[summary.attackerId]?.magic" small />
+              <router-link :to="{ name: 'mage', params: { mageId: summary.attackerId } }">
+                {{ summary.attackerName }} (#{{ summary.attackerId }})
               </router-link>
             </div>
           </td>
           <td>
             <div v-if="['pillage', 'regular', 'siege'].includes(summary.attackType)">
-              <router-link :to="{ name: 'battleResult', params: { id: summary.id }}">
+              <router-link :to="{ name: 'battleResult', params: { id: summary.id } }">
                 {{ readableStr(summary.attackType) }}
               </router-link>
             </div>
@@ -113,10 +107,10 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
-import { API } from '@/api/api';
+import { API, searchMageRank } from '@/api/api';
 import { useMageStore } from '@/stores/mage';
 import { useRouter, useRoute } from 'vue-router';
-import { AutocompleteCandidate, MageRank } from 'shared/src/common';
+import { AutocompleteCandidate } from 'shared/src/common';
 import { BattleReportSummary } from 'shared/src/battle';
 import { readableNumber, readableDate, readableStr } from '@/util/util';
 import Magic from '@/components/magic.vue';
@@ -130,7 +124,7 @@ const mageStore = useMageStore();
 const targetId = ref('');
 const targetMage = ref<AutocompleteCandidate | null>(null);
 const involvedBattles = ref<BattleReportSummary[]>([]);
-const mages = ref<{[key: number]: any}>({});
+const mages = ref<{ [key: number]: any }>({});
 
 const battleType = ref('regular');
 
@@ -155,11 +149,6 @@ const prepBattle = async () => {
       battleType: battleType.value
     }
   });
-};
-
-const searchMageRank = async (val: string) => {
-  const results = await API.get<MageRank[]>(`/search-mage?searchStr=${val}`);
-  return results.data.map(d => ({ label: d.name, id: d.id.toString() }));
 };
 
 const setAutoComplete = (val: AutocompleteCandidate) => {

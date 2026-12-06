@@ -153,7 +153,7 @@
 </template>
 
 <script setup lang="ts">
-import { API } from '@/api/api';
+import { API, searchMageRank } from '@/api/api';
 import { computed, onMounted, ref } from 'vue';
 import { useMageStore } from '@/stores/mage';
 import { getArmy, getSpells } from '@/util/util';
@@ -226,15 +226,6 @@ const changeView = (v: string) => {
   }
 };
 
-
-const searchMageRank = async (val: string) => {
-  const results = await API.get<MageRank[]>(`/search-mage?searchStr=${val}`);
-  return results.data.map(d => {
-    return {
-      label: d.name, id: d.id.toString()
-    };
-  });
-}
 
 const setAutoComplete = (val: any) => {
   target.value = val;

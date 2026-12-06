@@ -1,23 +1,14 @@
 <template>
   <main class="flex flex-col gap-[10px] min-w-[35rem]">
 
-    <section class="form"> 
+    <section class="form">
       <div class="row justify-between">
-        <ActionButton 
-          :proxy-fn="compose"
-          :label="'Compose'" />
+        <ActionButton :proxy-fn="compose" :label="'Compose'" />
 
         <div class="flex flex-row items-center gap-2">
-          <ActionButton 
-            v-if="currentView === 'listView'"
-            :proxy-fn="deleteBM"
-            :type="'warn'"
-            :label="'Delete BM'" />
+          <ActionButton v-if="currentView === 'listView'" :proxy-fn="deleteBM" :type="'warn'" :label="'Delete BM'" />
 
-          <ActionButton 
-            v-if="currentView === 'listView'"
-            :proxy-fn="markAllRead"
-            :type="'warn'"
+          <ActionButton v-if="currentView === 'listView'" :proxy-fn="markAllRead" :type="'warn'"
             :label="'Mark all read'" />
         </div>
 
@@ -27,13 +18,12 @@
     <section class="w-full flex flex-col text-[0.9rem]" v-if="currentView === 'listView'">
       <h3>Messages</h3>
       <div class="overflow-y-auto flex-grow" id="messageList">
-        <div v-for="message of mails" 
-          :key="message.id"
-          class="p-[0.20rem] border-b border-[#888] cursor-pointer hover:bg-[#505050]"
-          @click="openMail(message)">
-          <div class="row justify-between" :class="{ 'font-semibold bg-[#333]': message.read === false}">
+        <div v-for="message of mails" :key="message.id"
+          class="p-[0.20rem] border-b border-[#888] cursor-pointer hover:bg-[#505050]" @click="openMail(message)">
+          <div class="row justify-between" :class="{ 'font-semibold bg-[#333]': message.read === false }">
             <div :class="{ 'font-semibold bg-[#333]': message.read === false }"> {{ message.subject }}</div>
-            <div :class="{ 'font-semibold bg-[#333]': message.read === false }" class="text-[#888] text-[0.75rem]"> {{ readableDate(message.timestamp) }}</div>
+            <div :class="{ 'font-semibold bg-[#333]': message.read === false }" class="text-[#888] text-[0.75rem]"> {{
+              readableDate(message.timestamp) }}</div>
           </div>
         </div>
         <div v-if="mails.length === 0">
@@ -46,14 +36,10 @@
       <div class="form" v-if="currentMail">
         <div class="flex flex-row items-baseline gap-4">
 
-          <Autocomplete 
-            v-if="!targetMage"
-            @selected-value="setAutoComplete"
-            :options-fn="searchMageRank" 
-          />
+          <Autocomplete v-if="!targetMage" @selected-value="setAutoComplete" :options-fn="searchMageRank" />
           <div v-else class="row mb-4 text-[#18d]">
-            <div>{{ targetMage.label }} (#{{ targetMage.id}})</div>
-            <svg-icon name="remove" size="1.5rem" @click="targetMage = null" /> 
+            <div>{{ targetMage.label }} (#{{ targetMage.id }})</div>
+            <svg-icon name="remove" size="1.5rem" @click="targetMage = null" />
           </div>
 
 
@@ -63,20 +49,15 @@
         <div class="row-baseline">
           <input type="text" placeholder="subject..." v-model="currentMail.subject" />
         </div>
-        <textarea
-          v-model="currentMail.content"
+        <textarea v-model="currentMail.content"
           class="w-full h-[12rem] bg-[#2a2a2a] text-[#f1f1f1] border border-[#444] mb-2 p-[0.50rem]"
           placeholder="content..."></textarea>
 
         <div class="flex flex-row items-center gap-[2px] justify-between">
-          <ActionButton 
-            :proxy-fn="back"
-            :label="'Back'" />
+          <ActionButton :proxy-fn="back" :label="'Back'" />
 
-          <ActionButton 
-            :disabled="(!currentMail.target || currentMail.target <= 0) || currentMail.content === ''""
-            :proxy-fn="sendNewMail"
-            :label="'Send'" />
+          <ActionButton :disabled="(!currentMail.target || currentMail.target <= 0) || currentMail.content === ''""
+            :proxy-fn="sendNewMail" :label="'Send'" />
         </div>
       </div>
     </section>
@@ -88,34 +69,22 @@
           <div v-if="currentMail.timestamp" class="text-[#888]"> {{ readableDate(currentMail.timestamp) }}</div>
         </div>
 
-        <textarea 
-          class="w-full h-[12rem] bg-[#2a2a2a] text-[#f1f1f1] border border-[#444] mb-2 p-[0.50rem]"
-          v-if="currentMail.source! > 0"
-          v-model="replyContent"
-          placeholder="Reply...">
+        <textarea class="w-full h-[12rem] bg-[#2a2a2a] text-[#f1f1f1] border border-[#444] mb-2 p-[0.50rem]"
+          v-if="currentMail.source! > 0" v-model="replyContent" placeholder="Reply...">
         </textarea>
 
-        <textarea 
+        <textarea
           class="w-full h-[12rem] bg-[#2a2a2a] text-[#f1f1f1] border border-[#444] mb-2 p-[0.50rem] disabled:text-[#bbb]"
-          disabled 
-          :value="currentMail?.content"></textarea>
+          disabled :value="currentMail?.content"></textarea>
 
 
         <div class="row justify-between">
-          <ActionButton 
-            :proxy-fn="back"
-            :label="'Back'" />
+          <ActionButton :proxy-fn="back" :label="'Back'" />
 
           <div class="flex flex-row items-center gap-2">
-            <ActionButton 
-              :proxy-fn="deleteMail"
-              :label="'Delete'" 
-              :type="'warn'" />
+            <ActionButton :proxy-fn="deleteMail" :label="'Delete'" :type="'warn'" />
 
-            <ActionButton 
-              v-if="currentMail.source! > 0"
-              :proxy-fn="replyMail"
-              :label="'Reply'" />
+            <ActionButton v-if="currentMail.source! > 0" :proxy-fn="replyMail" :label="'Reply'" />
           </div>
         </div>
       </div>
@@ -131,8 +100,8 @@
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue';
 import _ from 'lodash';
-import { API, APIWrapper } from '@/api/api';
-import { MageRank, Mail } from 'shared/src/common';
+import { API, APIWrapper, searchMageRank } from '@/api/api';
+import { Mail } from 'shared/src/common';
 import { useMageStore } from '@/stores/mage';
 import { useRoute } from 'vue-router';
 import ActionButton from './action-button.vue';
@@ -180,14 +149,6 @@ const setAutoComplete = (val: any) => {
   targetMage.value = val;
   currentMail.value.target = +targetMage.value!.id;
 }
-const searchMageRank = async (val: string) => {
-  const results = await API.get<MageRank[]>(`/search-mage?searchStr=${val}`);
-  return results.data.map(d => {
-    return { 
-      label: d.name, id: d.id.toString() 
-    };
-  });
-}
 
 
 const compose = async () => {
@@ -203,14 +164,14 @@ const back = async () => {
 };
 
 const refreshMails = async () => {
-  const results = await API.get<{ mails: Mail[]}>('/mails');
+  const results = await API.get<{ mails: Mail[] }>('/mails');
   mails.value = results.data.mails.sort((a, b) => b.timestamp - a.timestamp);
 };
 
 const _send = async (payload: NewMail) => {
   const { data, error } = await APIWrapper(() => {
     errorStr.value = '';
-    return API.post<{ id: string }>('/mails', { 
+    return API.post<{ id: string }>('/mails', {
       mail: payload
     });
   });
@@ -228,8 +189,8 @@ const _send = async (payload: NewMail) => {
 const _delete = async (ids: string[]) => {
   const { data, error } = await APIWrapper(() => {
     errorStr.value = '';
-    return API.post<{ id: string }>('/delete-mails', { 
-      ids: ids 
+    return API.post<{ id: string }>('/delete-mails', {
+      ids: ids
     });
   });
 

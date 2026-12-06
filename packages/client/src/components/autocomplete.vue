@@ -20,7 +20,7 @@
         :class="{ 'bg-[#007bff] text-white': index === highlightedIndex }"
         @mousedown.prevent="selectOption(option)"
       >
-        {{ option.label }} (#{{ option.id }})
+        {{ option.label }}
       </li>
     </ul>
   </div>
