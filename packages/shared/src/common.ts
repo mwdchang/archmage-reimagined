@@ -79,7 +79,7 @@ export const KingdomAdvisorId = -3;
 
 export interface AutocompleteCandidate {
   id: string;
-  label: string;
+  label: string | string[];
 }
 
 
@@ -121,6 +121,9 @@ export const GameTableSchema = z.object({
     obfuscateReport: z.boolean(),
     damagedPercentage: z.number(),
     window: z.number(), // In hours
+
+    epidemicRate: z.number().min(0).max(1.0),
+    itemWinkRate: z.number().min(0).max(1.0),
 
     range: z.object({
       min: z.number(),

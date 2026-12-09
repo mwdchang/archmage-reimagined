@@ -124,9 +124,6 @@ import { createLogger } from './logger';
 import { Unit } from 'shared/src/unit';
 import { Skill } from 'shared/src/skills';
 
-const EPIDEMIC_RATE = 0.5;
-const ITEM_WINK_RATE = 0.2;
-
 const totalArmyPower = (army: ArmyUnit[]) => {
   let netpower = 0;
   army.forEach(stack => {
@@ -1057,7 +1054,7 @@ class Engine {
     ]);
 
     // There is a chance offensive items will cause counters
-    if (Math.random() < ITEM_WINK_RATE) {
+    if (Math.random() < gameTable.war.itemWinkRate) {
       const reportSummary = spellOrItemReportSummary(mage, targetMage, item.id, 0.01);
       await this.adapter.saveBattleReport(mage.id, reportSummary.id, null, reportSummary);
     }
@@ -1587,6 +1584,13 @@ class Engine {
       errors.push('Target mage is already defeated');
     }
 
+    if (targetId === mage.id) {
+      errors.push('You cannot attack yourself');
+    }
+    if (errors.length) {
+      return errors;
+    }
+
     // If attacker has offensive enchant by defender, they can always attack
     if (mage.enchantments.some(d => d.casterId === targetId && d.isActive === true)) {
       return [];
@@ -1841,7 +1845,7 @@ class Engine {
 
     // epidemic: attacker to defender
     mage.enchantments.forEach(enchantment => {
-      if (enchantment.isEpidemic && Math.random() < EPIDEMIC_RATE) {
+      if (enchantment.isEpidemic && Math.random() < gameTable.war.epidemicRate) {
         const existingEnchantment = defenderMage.enchantments.find(d => {
           return d.spellId === enchantment.spellId;
         });
@@ -1853,7 +1857,7 @@ class Engine {
 
     // epidemic: defender to attacker
     defenderMage.enchantments.forEach(enchantment => {
-      if (enchantment.isEpidemic && Math.random() < EPIDEMIC_RATE) {
+      if (enchantment.isEpidemic && Math.random() < gameTable.war.epidemicRate) {
         const existingEnchantment = mage.enchantments.find(d => {
           return d.spellId === enchantment.spellId;
         });

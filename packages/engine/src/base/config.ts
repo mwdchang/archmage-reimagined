@@ -15,6 +15,9 @@ export const gameTable: GameTable = {
     damagedPercentage: 0.3,
     window: 24,
 
+    epidemicRate: 0.5,
+    itemWinkRate: 0.2,
+
     range: { min: 0.25, max: 99.99 }
   },
 

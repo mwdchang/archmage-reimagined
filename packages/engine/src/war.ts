@@ -215,20 +215,6 @@ const applyDamageEffect = (
   affectedArmy.forEach(stack => {
     const rule = damageEffect.rule;
 
-    /*
-    if (rule === 'spellLevel') {
-      rawDamage = base * casterSpellLevel;
-    } else if (rule === 'spellLevelUnitLoss') {
-      rawDamage = base * casterSpellLevel;
-    } else if (rule === 'spellLevelUnitDamage') {
-      rawDamage = base * casterSpellLevel * stack.size;
-    } else if (rule === 'direct') {
-      rawDamage = base;
-    } else if (rule === 'unitLoss') {
-      rawDamage = base;
-    }
-    */
-
     if (rule === UnitDamageEffectRules.spellLevel) {
       rawDamage = base * casterSpellLevel;
     } else {
@@ -238,7 +224,6 @@ const applyDamageEffect = (
       rawDamage *= stack.size;
     }
 
-    // if (rule === 'spellLevelUnitLoss' || rule === 'unitLoss') {
     if (damageEffect.target === 'unit') {
       let unitsLoss = Math.floor(rawDamage);
       // Give it a bit of randomness
@@ -704,7 +689,7 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
       const droppingEffect = stack.unit.abilities.find(d => d.name === 'dropping');
       stack.unit.abilities = stack.unit.abilities.filter(d => d.name !== 'flying');
 
-      const damagePerUnit = droppingEffect.extra || 5;
+      const damagePerUnit = (droppingEffect.extra as number) || 5;
       const resist = calcResistance(stack.unit, ['melee']);
       const damage = damagePerUnit * stack.size * ((100 - resist) / 100);
 
@@ -729,7 +714,7 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
       const droppingEffect = stack.unit.abilities.find(d => d.name === 'dropping');
       stack.unit.abilities = stack.unit.abilities.filter(d => d.name !== 'flying');
 
-      const damagePerUnit = droppingEffect.extra || 5;
+      const damagePerUnit = (droppingEffect.extra as number) || 5;
       const resist = calcResistance(stack.unit, ['melee']);
       const damage = damagePerUnit * stack.size * ((100 - resist) / 100);
 
@@ -904,7 +889,6 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
 
 
       let accuracy = calcAttackAccuracy(attackType, attackingStack.accuracy, aUnit, dUnit);
-      // let accuracy = attackingStack.accuracy + calcAccuracyModifier(aUnit, dUnit);
       let resistance = calcResistance(dUnit, aUnit.primaryAttackType);
       let efficiency = attackingStack.efficiency;
       let damageMultiplier = calcDamageMultiplier(aUnit, dUnit, aUnit.primaryAttackType);
@@ -1031,7 +1015,6 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
         if (battleType === 'pillage' && side === 'defender') continue;
 
         // Execute counter
-        // let accuracy = defendingStack.accuracy + calcAccuracyModifier(dUnit, aUnit);
         let accuracy = calcAttackAccuracy(attackType, defendingStack.accuracy, dUnit, aUnit);
         let resistance = calcResistance(aUnit, dUnit.primaryAttackType);
         let efficiency = defendingStack.efficiency;
@@ -1109,7 +1092,6 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
       if (defendingStack.size <= 0) continue;
 
       let accuracy = calcAttackAccuracy(attackType, attackingStack.accuracy, aUnit, dUnit);
-      // let accuracy = attackingStack.accuracy + calcAccuracyModifier(aUnit, dUnit);
       let resistance = calcResistance(dUnit, aUnit.secondaryAttackType);
       let damageVariance = calcDamageVariance(aUnit.secondaryAttackType);
       let damageMultiplier = calcDamageMultiplier(aUnit, dUnit, aUnit.secondaryAttackType);
@@ -1282,7 +1264,7 @@ export const battle = (battleType: string, attacker: Combatant, defender: Combat
     }
   }
 
-  activeEffects = getActiveEffects(attacker.mage, E.PostbattleEffect);
+  activeEffects = getActiveEffects(defender.mage, E.PostbattleEffect);
   for (const activeEffect of activeEffects) {
     const origin = activeEffect.origin;
     for (const postbattleEffect of activeEffect.effects as PostbattleEffect[]) {
@@ -1353,9 +1335,6 @@ export const resolveBattle = (attacker: Mage, defender: Mage, battleReport: Batt
   let unitsRemaining = 0;
   unitsRemaining = battleReport.result.attacker.startingUnits - battleReport.result.attacker.unitsLoss;
 
-  // battleReport.attacker.army.forEach(stack => {
-  //   if (stack.size > 0) unitsRemaining += stack.size;
-  // });
   const landResult = calcLandLoss(defender, battleReport.attackType, unitsRemaining);
 
   Object.keys(landResult.landLoss).forEach(key => {

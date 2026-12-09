@@ -71,7 +71,7 @@
 
             <Autocomplete v-if="!target" @selected-value="setAutoComplete" :options-fn="searchMageRank" />
             <div v-else class="row mb-4 text-[#18d]">
-              <div>{{ target.label }} (#{{ target.id }})</div>
+              <div>{{ target.label[0] }}</div>
               <svg-icon name="remove" size="1.5rem" @click="target = null" />
             </div>
 
@@ -105,7 +105,7 @@
 </template>
 
 <script setup lang="ts">
-import { API } from '@/api/api';
+import { API, searchMageRank } from '@/api/api';
 import ActionButton from '@/components/action-button.vue';
 import { computed, onMounted, ref } from 'vue';
 import { storeToRefs } from 'pinia';
@@ -164,15 +164,6 @@ const usableItems = computed(() => {
   });
 });
 
-
-const searchMageRank = async (val: string) => {
-  const results = await API.get<MageRank[]>(`/search-mage?searchStr=${val}`);
-  return results.data.map(d => {
-    return {
-      label: d.name, id: d.id.toString()
-    };
-  });
-}
 
 const setAutoComplete = (val: any) => {
   target.value = val;
