@@ -58,6 +58,8 @@ export const calcLandLoss = (mage: Mage, attackType: string, unitsRemaining: num
 
   // Do remainder
   delete tempMageBuildings['forts'];
+  const nonFortTotal = Object.values(tempMageBuildings as Record<string, number>).reduce((sum, count) => sum + count, 0);
+  landTaken = Math.max(0, Math.min(landTaken, nonFortTotal));
   const lossDraws = drawN(tempMageBuildings as Record<string, number>, landTaken);
 
   Object.keys(lossDraws).forEach(key => {

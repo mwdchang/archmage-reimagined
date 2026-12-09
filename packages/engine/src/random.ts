@@ -71,7 +71,7 @@ export const drawN = (categories: Record<string, number>, N: number) => {
 
   const removedBuildings = Object.fromEntries(
     entries.map(([type]) => [type, 0])
-  );
+  ) as Record<string, number>;
 
   let remaining = total;
   let toRemove = N;
@@ -79,20 +79,25 @@ export const drawN = (categories: Record<string, number>, N: number) => {
   for (let i = 0; i < entries.length; i++) {
     const [type, count] = entries[i];
 
+    if (toRemove <= 0) {
+      removedBuildings[type] = 0;
+      continue;
+    }
+
     if (i === entries.length - 1) {
       removedBuildings[type] = toRemove;
       break;
     }
 
     let removed = 0;
-
-    for (let j = 0; j < toRemove; j++) {
-      if (Math.random() < count / remaining) {
+    for (let j = 0; j < count; j++) {
+      if (toRemove - removed <= 0) break;
+      if (Math.random() < (toRemove - removed) / (remaining - j)) {
         removed++;
       }
-      remaining--;
     }
 
+    remaining -= count;
     removedBuildings[type] = removed;
     toRemove -= removed;
   }
