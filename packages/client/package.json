@@ -19,7 +19,7 @@
     "engine": "workspace:*",
     "marked": "^18.3.0",
     "pinia": "^4.1.0",
-    "pixi.js": "^8.23.0",
+    "pixi.js": "^8.24.0",
     "shared": "workspace:*",
     "tailwindcss": "^4.3.3",
     "vite-svg-loader": "^5.1.0",

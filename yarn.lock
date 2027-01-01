@@ -2303,7 +2303,7 @@ __metadata:
     marked: "npm:^18.3.0"
     npm-run-all: "npm:^4.1.5"
     pinia: "npm:^4.1.0"
-    pixi.js: "npm:^8.23.0"
+    pixi.js: "npm:^8.24.0"
     shared: "workspace:*"
     tailwindcss: "npm:^4.3.3"
     typescript: "npm:~7.0.2"
@@ -5428,9 +5428,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pixi.js@npm:^8.23.0":
-  version: 8.23.0
-  resolution: "pixi.js@npm:8.23.0"
+"pixi.js@npm:^8.24.0":
+  version: 8.24.0
+  resolution: "pixi.js@npm:8.24.0"
   dependencies:
     "@types/earcut": "npm:^3.0.0"
     "@webgpu/types": "npm:^0.1.69"
@@ -5442,7 +5442,7 @@ __metadata:
     ismobilejs: "npm:^1.1.1"
     parse-svg-path: "npm:^0.2.0"
     tiny-lru: "npm:^11.4.7"
-  checksum: 10c0/5a7c7f89156f079785ec72b50ff6f625b8c336b84fa14f75c2e3fa3d7fffadd601f218cad3fe1b8d3d4db1d0a5d50303d7e263d4f141c5bd4e32ba047695a5c8
+  checksum: 10c0/967bf2af9da317721d54388a7e72e333655b5afcda107828f83df27d980a5c52d152b861367e6f9018e3c77410269b6f9c4d8057943dd8eb45bf7b92871d55da
   languageName: node
   linkType: hard
 
