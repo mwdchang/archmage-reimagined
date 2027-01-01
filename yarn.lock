@@ -2300,7 +2300,7 @@ __metadata:
     engine: "workspace:*"
     eslint: "npm:^10.16.0"
     eslint-plugin-vue: "npm:^10.12.0"
-    marked: "npm:^18.3.0"
+    marked: "npm:^18.4.4"
     npm-run-all: "npm:^4.1.5"
     pinia: "npm:^4.1.0"
     pixi.js: "npm:^8.23.0"
@@ -4882,12 +4882,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"marked@npm:^18.3.0":
-  version: 18.3.0
-  resolution: "marked@npm:18.3.0"
+"marked@npm:^18.4.4":
+  version: 18.4.4
+  resolution: "marked@npm:18.4.4"
   bin:
     marked: bin/marked.js
-  checksum: 10c0/397a926e5ae58b66e1daf0edecdf7d7408889b782d79117a51cf59f36c01870a7b8b9734ff8eb6466ea05022b3e8acc767b4ec9c9be593098ecc415e57145e24
+  checksum: 10c0/5601f49a977871485f63e164c7742d1ffbe266ac776981e4e7afcc8df50b8458d68f4cb049070171322f687a4f3d2bf4f6b4cdad60d33243fc61095f41ffaafa
   languageName: node
   linkType: hard
 
