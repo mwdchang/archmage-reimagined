@@ -97,19 +97,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@dagrejs/dagre@npm:^1.1.8":
-  version: 1.1.8
-  resolution: "@dagrejs/dagre@npm:1.1.8"
+"@dagrejs/dagre@npm:^3.1.5":
+  version: 3.1.5
+  resolution: "@dagrejs/dagre@npm:3.1.5"
   dependencies:
-    "@dagrejs/graphlib": "npm:2.2.4"
-  checksum: 10c0/3f4f99beb1c791c4c35fcab7a6891731a712931f076ae27b380afa4077e81a1f46341cd0ac8f21df29bf7b458e631b780e819846140a9e4f89e36faf907cdc66
+    "@dagrejs/graphlib": "npm:4.1.0"
+  checksum: 10c0/127a9a9edb37a2d0ec3bc0949a64b5bb8f645c125a76ed512d3bc2e4c8bf6f10ca7b769b1cce9763f82d3f2810a56bfd2c5834dc2b0267879b93cbb67e6e361d
   languageName: node
   linkType: hard
 
-"@dagrejs/graphlib@npm:2.2.4":
-  version: 2.2.4
-  resolution: "@dagrejs/graphlib@npm:2.2.4"
-  checksum: 10c0/14597ea9294c46b2571aee78bcaad3a24e3e5e0ebcdf198b6eae5b3805f99af727ac54a477dd9152e8b0a576efea0528fb7d4919c74801e9f669c90e5e6f5bd9
+"@dagrejs/graphlib@npm:4.1.0":
+  version: 4.1.0
+  resolution: "@dagrejs/graphlib@npm:4.1.0"
+  checksum: 10c0/415301b4516ae5e5771419e4f52e4fdf543b35045dd5743ce04af9e30db4fffdb711e765ce0b85bfc04a39f01c79617c5f6244d32812ebfbb8c49784fdd3b833
   languageName: node
   linkType: hard
 
@@ -2286,7 +2286,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "client@workspace:packages/client"
   dependencies:
-    "@dagrejs/dagre": "npm:^1.1.8"
+    "@dagrejs/dagre": "npm:^3.1.5"
     "@rushstack/eslint-patch": "npm:^1.16.1"
     "@tailwindcss/vite": "npm:^4.3.3"
     "@tsconfig/node18": "npm:^18.2.4"
